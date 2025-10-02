@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aprendendo Vue JS</title>
+</head>
+<body>
+  <div id="app">
+    <h1>{{ titulo }}</h1>
+
+    <!-- Formulário -->
+    <label>Nome</label><br />
+    <input type="text" v-model="nome" /><br /><br />
+
+    <label>Telefone</label><br />
+    <input type="text" v-model="telefone" /><br /><br />
+
+    <label>Deseja receber nossas novidades?</label><br />
+    <input type="radio" value="Sim" v-model="novidades" /> Sim
+    <input type="radio" value="Não" v-model="novidades" /> Não<br /><br />
+
+    <label>Interesses</label><br />
+    <input type="checkbox" value="Futebol" v-model="interesses" /> Futebol<br />
+    <input type="checkbox" value="Formula 1" v-model="interesses" /> Formula 1<br />
+    <input type="checkbox" value="Natação" v-model="interesses" /> Natação<br /><br />
+
+    <label>Como nos conheceu?</label><br />
+    <select v-model="conheceu">
+      <option disabled value="">Escolha</option>
+      <option value="Google">Google</option>
+      <option value="Facebook">Facebook</option>
+      <option value="Linkedin">LinkedIn</option>
+    </select><br /><br />
+
+    <button @click="enviar">Enviar</button><br /><br />
+    <button @click="limpar">Limpar</button>
+
+
+    <hr />
+
+    <!-- Saída em tempo real -->
+    <p><strong>Nome:</strong> {{ nome }}</p>
+    <p><strong>Telefone:</strong> {{ telefone }}</p>
+    <p><strong>Novidades:</strong> {{ novidades }}</p>
+    <p><strong>Interesses:</strong> {{ interesses }}</p>
+    <p><strong>Conheceu:</strong> {{ conheceu }}</p>
+
+    <br />
+    <em>Ao digitar e completar os campos no form, vai aparecer automaticamente abaixo:</em>
+  </div>
+
+  <!-- Vue.js -->
+  <script src="https://cdn.jsdelivr.net/npm/vue@2.7.14/dist/vue.js"></script>
+
+  <script>
+  new Vue({
+    el: '#app',
+    data: {
+      titulo: 'Aprendendo Vue JS',
+      nome: '',
+      telefone: '',
+      novidades: '',
+      interesses: [],
+      conheceu: ''
+    },
+    methods: {
+  enviar() {
+    if (
+      this.nome.trim() === '' ||
+      this.telefone.trim() === '' ||
+      this.novidades === '' ||
+      this.conheceu === ''
+    ) {
+      alert('Por favor, preencha todos os campos obrigatórios.');
+      return;
+    }
+
+    alert('Formulário enviado com sucesso!');
+  },
+  limpar() {
+    this.nome = '';
+    this.telefone = '';
+    this.novidades = '';
+    this.interesses = [];
+    this.conheceu = '';
+  }
+}
+
+  });
+</script>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 20px;
+    line-height: 1.6;
+    color: #333;
+  }
+
+  h1 {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  label {
+    font-weight: bold;
+    display: block;
+    margin-top: 15px;
+  }
+
+  input[type="text"],
+  select {
+    width: 100%;
+    padding: 8px;
+    font-size: 16px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+
+  input[type="radio"],
+  input[type="checkbox"] {
+    margin-right: 5px;
+  }
+
+  button {
+    margin-top: 15px;
+    margin-right: 10px;
+    padding: 10px 16px;
+    background-color: #1976d2;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background-color: #125ea9;
+  }
+
+  hr {
+    margin: 30px 0;
+  }
+
+  em {
+    display: block;
+    margin-top: 20px;
+    color: #777;
+    font-style: italic;
+    text-align: center;
+  }
+</style>
+
+</body>
+</html>
+
